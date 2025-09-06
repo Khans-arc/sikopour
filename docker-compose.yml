@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  sikopour-chat:
+    build: .
+    image: sikopour-chat:latest
+    ports:
+      - "8000:8000"
+    environment:
+      SECRET_KEY: "change_me_for_prod"
+      ACCESS_TOKEN_EXPIRE_MINUTES: "60"
+      DATABASE_URL: "sqlite:////data/sikopour_chat.db"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
